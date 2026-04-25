@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trick Tower | Prison Riot Decision Engine</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Outfit:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <header class="glass-panel">
+            <div class="logo">
+                <h1>Trick Tower <span>Engine</span></h1>
+                <p>Nen-Compass Challenge 02: Prisoner Swap Strategy</p>
+            </div>
+            <div class="controls">
+                <button id="btn-step" class="btn primary">Step Turn</button>
+                <button id="btn-run" class="btn secondary">Run Auto</button>
+                <button id="btn-reset" class="btn outline">Reset</button>
+            </div>
+            <div class="stats">
+                <div class="stat-box">
+                    <span class="label">Turn</span>
+                    <span class="value" id="val-turn">1/50</span>
+                </div>
+                <div class="stat-box">
+                    <span class="label">Attention Cost</span>
+                    <span class="value" id="val-attention">0</span>
+                </div>
+                <div class="stat-box">
+                    <span class="label">Instigator</span>
+                    <span class="value warning" id="val-instigator">Unknown</span>
+                </div>
+            </div>
+        </header>
+
+        <main class="dashboard">
+            <section class="tower-view glass-panel">
+                <h2>Tower Observation</h2>
+                <div class="floors-container" id="floors-container">
+                    <!-- Floors generated via JS -->
+                </div>
+            </section>
+            
+            <aside class="side-panel">
+                <div class="heatmap-view glass-panel">
+                    <h2>Separation Heatmap</h2>
+                    <div class="heatmap-grid" id="heatmap-grid">
+                        <!-- Heatmap generated via JS -->
+                    </div>
+                </div>
+
+                <div class="log-view glass-panel">
+                    <h2>Engine Logs</h2>
+                    <ul class="log-list" id="log-list">
+                        <!-- Logs generated via JS -->
+                    </ul>
+                </div>
+            </aside>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

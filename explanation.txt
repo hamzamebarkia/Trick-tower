@@ -1,0 +1,31 @@
+Trick Tower: Prisoner Swap Simulation - Algorithmic Explanation
+
+OVERVIEW
+This project implements a Decision Engine simulation to solve Challenge 02 of the Trick Tower scenario. The goal is to maximize the separation of violent from non-violent prisoners within 50 turns while tracking down falsified records and identifying the instigator.
+
+1. RIOT SIMULATION (Probabilistic Movement)
+The engine simulates prisoner movements on unobserved floors dynamically. Every turn, for each unobserved floor, the engine selects random pairs of prisoners and tests if a swap would bring them closer to the average threat level of the new floor. 
+- Normal Prisoners: Bias their movement toward floors with an average threat level closest to their own true threat.
+- Instigator: Actively seeks out floors with the highest average threat level to maximize clustering.
+This guarantees that unobserved floors continuously evolve and cluster based on true, hidden threat levels rather than recorded ones.
+
+2. STRATEGIC OBSERVATION (Uncertainty Matrix)
+To maximize knowledge while avoiding guard rotation constraints (cannot observe the same floor twice in a row), the engine maintains a 'floorUncertainty' array.
+- When a floor is observed, its uncertainty drops to 0.
+- For every turn a floor remains unobserved, its uncertainty score increases.
+- The engine always selects the floor with the highest uncertainty, occasionally adding slight randomization to break ties and prevent repetitive loops.
+
+3. FALSIFIED RECORD DETECTION (Suspicion Heuristic)
+The engine maintains 'Belief States' for all 100 prisoners. 
+- When a floor is observed, it checks the previous known location of each prisoner. If they moved, it evaluates the average threat level of the new floor.
+- If a prisoner recorded as "non-violent" repeatedly moves toward a floor with a high average threat level, their 'suspicion' score increments, and their 'estimatedThreat' increases.
+- Conversely, if a "violent" prisoner moves to low-threat floors, their estimated threat decreases.
+- Once suspicion crosses a threshold, the record is flagged. If suspicion reaches a critical high, they are flagged as the Instigator.
+
+4. OPTIMAL SWAP PROPOSAL (Separation Logic)
+To effectively separate the prisoners, the engine divides the tower logically into "Safe Floors" (Floors 1-7) and "High-Security Floors" (Floors 8-15).
+Each turn, it searches for the highest estimated threat on the Safe Floors and the lowest estimated threat on the High-Security Floors. 
+If both are found, the engine executes a swap between them. This actively purges violent prisoners from the lower floors, incrementally structuring the tower. The engine automatically keeps track of the exponentially increasing attention cost.
+
+5. HEATMAP GENERATION
+The visual heatmap is an array-driven canvas constructed in the UI. Each turn, it maps the ratio of violent prisoners per floor (True Threat >= 6) against the total number of prisoners on that floor. This generates a visual density map representing stability.
